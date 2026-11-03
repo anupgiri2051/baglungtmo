@@ -443,9 +443,11 @@
                             <option value="p_bike_electric">विद्युतीय मोटरसाइकल / स्कुटर (नवीकरण: रु. ३००)</option>
                             <option value="p_car_electric">विद्युतीय कार, जीप, भ्यान (नवीकरण: रु. ५००)</option>
                         </optgroup>
-                        <optgroup label="भाडाका सवारी साधन (Commercial Vehicles - नयाँ आयकर दर लागू)">
-                            <option value="r_bus">भाडाको बस / मिनीबस (६०% छुट लागू, आयकर: रु. १२,५०० / ९,५००)</option>
-                            <option value="r_truck">भाडाको ट्रक / मिनीट्रक (छुट लागू छैन, आयकर: रु. १२,५०० / ९,५००)</option>
+                        <optgroup label="भाडाका सवारी साधन (Commercial Vehicles - अद्यावधिक कर र आयकर)">
+                            <option value="r_bus">भाडाको ठूलो बस (कर: रु. ८,०००, आयकर: रु. १२,५००)</option>
+                            <option value="r_minibus">भाडाको मिनीबस (कर: रु. ६,०००, आयकर: रु. ९,५००)</option>
+                            <option value="r_truck">भाडाको ट्रक (कर: रु. १६,०००, आयकर: रु. १२,५००)</option>
+                            <option value="r_minitruck">भाडाको मिनीट्रक (कर: रु. ६,०००, आयकर: रु. ९,५००)</option>
                             <option value="r_car_jeep">कार, जिप, भ्यान, पिकअप / ट्याक्सी (नवीकरण: रु. ५००)</option>
                             <option value="r_heavy_machinery">डोजर, एक्साभेटर, लोडर, रोलर, क्रेन (आयकर: रु. १७,५००)</option>
                             <option value="r_oil_gas_container">तेल ट्याङ्कर, ग्याँस बुलेट, टिपर (आयकर: रु. १७,५००)</option>
@@ -807,7 +809,7 @@
     /* ---------------- TAX & INCOME TAX CALCULATION LOGIC ---------------- */
     function getRenewalFee(category) {
         if (['p_truck_bus', 'p_machinery_heavy', 'p_tipper_container', 'p_oil_gas', 
-             'r_bus', 'r_truck', 'r_heavy_machinery', 'r_oil_gas_container'].includes(category)) return 1000;
+             'r_bus', 'r_minibus', 'r_truck', 'r_minitruck', 'r_heavy_machinery', 'r_oil_gas_container'].includes(category)) return 1000;
         if (['p_minitruck_bus', 'p_minitipper', 'r_minitipper'].includes(category)) return 700;
         if (['p_car_jeep', 'p_three_wheeler', 'p_tractor', 'p_power_tiller', 'p_car_electric',
              'r_car_jeep', 'r_three_wheeler', 'r_tractor', 'r_power_tiller', 'r_car_electric', 'r_erickshaw'].includes(category)) return 500;
@@ -888,13 +890,11 @@
             return 30000;
         }
 
-        // 60% Discount Applied strictly to Commercial Buses ONLY (r_bus)
-        if (category === 'r_bus') {
-            return 16000 * 0.4; // Base 16,000 with 60% discount = 6,400
-        }
-        if (category === 'r_truck') {
-            return 16000; // No discount for commercial trucks
-        }
+        // Specific requested Tax rates for Commercial Buses and Trucks
+        if (category === 'r_bus') return 8000;       // भाडाको ठूलो बस कर रकम: रु. ८,०००
+        if (category === 'r_minibus') return 6000;   // भाडाको मिनीबस कर रकम: रु. ६,०००
+        if (category === 'r_truck') return 16000;    // भाडाको ठूलो ट्रक कर रकम: रु. १६,०००
+        if (category === 'r_minitruck') return 6000; // भाडाको मिनीट्रक कर रकम: रु. ६,०००
 
         const documentFixedRates = {
             'p_machinery_heavy': 40000, 'p_tipper_container': 42000, 'p_minitipper': 30000,
@@ -908,7 +908,7 @@
         return documentFixedRates[category] || 0;
     }
 
-    // EXACT INCOME TAX RATES FROM THE PROVIDED OFFICIAL DOCUMENT
+    // EXACT INCOME TAX RATES FROM THE PROVIDED OFFICIAL IMAGE TABULATION
     function getBaseIncomeTaxRate(category) {
         if (!category.startsWith('r_')) return 0; // Income tax applies only to commercial vehicles
         
@@ -919,8 +919,10 @@
             if (cc <= 4000) return 9500;             
             return 11000;                            
         }
-        if (category === 'r_bus') return 12500; // ट्रक, बस: रु. १२,५००
-        if (category === 'r_truck') return 12500; // ट्रक, बस: रु. १२,५००
+        if (category === 'r_bus') return 12500;      // ट्रक, बस: रु. १२,५००
+        if (category === 'r_minibus') return 9500;   // मिनीट्रक, मिनीबस, पानी ट्याङ्कर: रु. ९,५००
+        if (category === 'r_truck') return 12500;    // ट्रक, बस: रु. १२,५००
+        if (category === 'r_minitruck') return 9500; // मिनीट्रक, मिनीबस, पानी ट्याङ्कर: रु. ९,५००
         if (category === 'r_minitipper') return 11000; // मिनी ट्रिपर: रु. ११,०००
         if (category === 'r_heavy_machinery') return 17500; // डोजर, एक्साभेटर, लोडर, रोलर, क्रेन: रु. १७,५००
         if (category === 'r_oil_gas_container') return 17500; // तेल ट्याङ्कर, ग्याँस बुलेट, टिपर: रु. १७,५००
@@ -1002,7 +1004,7 @@
 
             const row = document.createElement('tr');
             row.innerHTML = `
-                <td><strong>${fyLabel}</strong> ${category === 'r_bus' ? '<span class="badge-fine" style="background:#E0E7FF; color:#3730A3;">६०% छुट</span>' : ''}</td>
+                <td><strong>${fyLabel}</strong></td>
                 <td class="text-right">Rs. ${fyTax.toLocaleString()}</td>
                 <td class="text-right">Rs. ${currentYearRenewal.toLocaleString()}</td>
                 <td class="text-right">Rs. ${currentYearIncomeTax.toLocaleString()}${fineBadge}</td>
