@@ -443,7 +443,7 @@
                             <option value="p_bike_electric">विद्युतीय मोटरसाइकल / स्कुटर (नवीकरण: रु. ३००)</option>
                             <option value="p_car_electric">विद्युतीय कार, जीप, भ्यान (नवीकरण: रु. ५००)</option>
                         </optgroup>
-                        <optgroup label="भाडाका सवारी साधन (Commercial Vehicles - अद्यावधिक कर र आयकर)">
+                        <optgroup label="भाडाका सवारी साधन (Commercial Vehicles)">
                             <option value="r_bus">भाडाको ठूलो बस (कर: रु. ८,०००, आयकर: रु. १२,५००)</option>
                             <option value="r_minibus">भाडाको मिनीबस (कर: रु. ६,०००, आयकर: रु. ९,५००)</option>
                             <option value="r_truck">भाडाको ट्रक (कर: रु. १६,०००, आयकर: रु. १२,५००)</option>
@@ -682,7 +682,7 @@
         document.getElementById('resultBox').style.display = 'none';
     }
 
-    function getTodayNepaliDate() { return "2083-07-11"; }
+    function getTodayNepaliDate() { return "2083-08-16"; }
 
     document.addEventListener("DOMContentLoaded", function() {
         document.getElementById('paymentInput').value = getTodayNepaliDate();
@@ -693,7 +693,6 @@
         handleRouteModeChange();
     });
 
-    // Helper function to calculate months difference between two BS dates (YYYY-MM-DD)
     function calculateMonthDifference(expDateStr, payDateStr) {
         if (!expDateStr || !payDateStr) return 0;
         const [expY, expM, expD] = expDateStr.split('-').map(Number);
@@ -706,7 +705,6 @@
         return Math.max(0, months);
     }
 
-    // Helper function to calculate full years difference for annual renewals
     function calculateYearDifference(expDateStr, payDateStr) {
         if (!expDateStr || !payDateStr) return 1;
         const [expY, expM] = expDateStr.split('-').map(Number);
@@ -890,11 +888,10 @@
             return 30000;
         }
 
-        // Specific requested Tax rates for Commercial Buses and Trucks
-        if (category === 'r_bus') return 8000;       // भाडाको ठूलो बस कर रकम: रु. ८,०००
-        if (category === 'r_minibus') return 6000;   // भाडाको मिनीबस कर रकम: रु. ६,०००
-        if (category === 'r_truck') return 16000;    // भाडाको ठूलो ट्रक कर रकम: रु. १६,०००
-        if (category === 'r_minitruck') return 6000; // भाडाको मिनीट्रक कर रकम: रु. ६,०००
+        if (category === 'r_bus') return 8000;       
+        if (category === 'r_minibus') return 6000;   
+        if (category === 'r_truck') return 16000;    
+        if (category === 'r_minitruck') return 6000; 
 
         const documentFixedRates = {
             'p_machinery_heavy': 40000, 'p_tipper_container': 42000, 'p_minitipper': 30000,
@@ -908,9 +905,8 @@
         return documentFixedRates[category] || 0;
     }
 
-    // EXACT INCOME TAX RATES FROM THE PROVIDED OFFICIAL IMAGE TABULATION
     function getBaseIncomeTaxRate(category) {
-        if (!category.startsWith('r_')) return 0; // Income tax applies only to commercial vehicles
+        if (!category.startsWith('r_')) return 0;
         
         if (category === 'r_car_jeep') {
             const cc = parseInt(document.getElementById('ccInput').value) || 0;
@@ -919,25 +915,25 @@
             if (cc <= 4000) return 9500;             
             return 11000;                            
         }
-        if (category === 'r_bus') return 12500;      // ट्रक, बस: रु. १२,५००
-        if (category === 'r_minibus') return 9500;   // मिनीट्रक, मिनीबस, पानी ट्याङ्कर: रु. ९,५००
-        if (category === 'r_truck') return 12500;    // ट्रक, बस: रु. १२,५००
-        if (category === 'r_minitruck') return 9500; // मिनीट्रक, मिनीबस, पानी ट्याङ्कर: रु. ९,५००
-        if (category === 'r_minitipper') return 11000; // मिनी ट्रिपर: रु. ११,०००
-        if (category === 'r_heavy_machinery') return 17500; // डोजर, एक्साभेटर, लोडर, रोलर, क्रेन: रु. १७,५००
-        if (category === 'r_oil_gas_container') return 17500; // तेल ट्याङ्कर, ग्याँस बुलेट, टिपर: रु. १७,५००
-        if (category === 'r_tractor') return 3500; // ट्र्याक्टर: रु. ३,५००
-        if (category === 'r_power_tiller') return 3000; // पावर टिलर: रु. ३,०००
-        if (category === 'r_three_wheeler') return 3500; // अटो रिक्सा, थ्री ह्वीलर, टेम्पो: रु. ३,५००
-        if (category === 'r_erickshaw') return 3500; // विद्युतीय ई-रिक्सा: रु. ३,५००
-        if (category === 'r_bike_2wheeler') return 3000; // दुई पाङ्ग्रे सवारी साधन: रु. ३,०००
+        if (category === 'r_bus') return 12500;      
+        if (category === 'r_minibus') return 9500;   
+        if (category === 'r_truck') return 12500;    
+        if (category === 'r_minitruck') return 9500; 
+        if (category === 'r_minitipper') return 11000; 
+        if (category === 'r_heavy_machinery') return 17500; 
+        if (category === 'r_oil_gas_container') return 17500; 
+        if (category === 'r_tractor') return 3500; 
+        if (category === 'r_power_tiller') return 3000; 
+        if (category === 'r_three_wheeler') return 3500; 
+        if (category === 'r_erickshaw') return 3500; 
+        if (category === 'r_bike_2wheeler') return 3000; 
 
         if (category === 'r_car_electric') {
             const kw = parseInt(document.getElementById('kwInput').value) || 0;
-            if (kw <= 50) return 4000; // ५० किलोवाटसम्म: रु. ४,०००
-            if (kw <= 125) return 5000; // ५० देखि १२५ किलोवाटसम्म: रु. ५,०००
-            if (kw <= 200) return 7500; // १२५ देखि २०० किलोवाटसम्म: रु. ७,५००
-            return 9500; // २०० किलोवाट भन्दा माथि: रु. ९,५००
+            if (kw <= 50) return 4000; 
+            if (kw <= 125) return 5000; 
+            if (kw <= 200) return 7500; 
+            return 9500; 
         }
         return 0;
     }
@@ -990,11 +986,18 @@
             let currentYearRenewal = inputRenewalFee;
             let currentYearIncomeTax = baseIncomeTax;
             let isPreviousYear = (fy < currentPaymentFY);
-            let fineBadge = (isPreviousYear && baseIncomeTax > 0) ? ` <span class="badge-fine">+२५%</span>` : '';
+            let fineBadge = '';
 
-            // Surcharge fine on income tax for past fiscal years
-            if (isPreviousYear && baseIncomeTax > 0) {
-                currentYearIncomeTax = baseIncomeTax * 1.25;
+            if (baseIncomeTax > 0) {
+                if (isPreviousYear) {
+                    // अघिल्ला बक्यौता वर्षहरूमा २५% जरिवाना यथावत्
+                    currentYearIncomeTax = baseIncomeTax * 1.25;
+                    fineBadge = ` <span class="badge-fine">+२५%</span>`;
+                } else {
+                    // चालु आर्थिक वर्ष (This Fiscal Year) मा स्वतः १०% जरिवाना
+                    currentYearIncomeTax = baseIncomeTax * 1.10;
+                    fineBadge = ` <span class="badge-fine">+१०%</span>`;
+                }
             }
 
             let rowTotal = fyTax + currentYearRenewal + currentYearIncomeTax;
