@@ -682,7 +682,7 @@
         document.getElementById('resultBox').style.display = 'none';
     }
 
-    function getTodayNepaliDate() { return "2083-08-16"; }
+    function getTodayNepaliDate() { return "2083-09-03"; }
 
     document.addEventListener("DOMContentLoaded", function() {
         document.getElementById('paymentInput').value = getTodayNepaliDate();
@@ -994,9 +994,14 @@
                     currentYearIncomeTax = baseIncomeTax * 1.25;
                     fineBadge = ` <span class="badge-fine">+२५%</span>`;
                 } else {
-                    // चालु आर्थिक वर्ष (This Fiscal Year) मा स्वतः १०% जरिवाना
-                    currentYearIncomeTax = baseIncomeTax * 1.10;
-                    fineBadge = ` <span class="badge-fine">+१०%</span>`;
+                    // यो महिना (पुष २०८३, payMonth === 9) मा भाडा सवारीको आयकरमा १५% जरिवाना
+                    if (payMonth === 9 && payYear === 2083) {
+                        currentYearIncomeTax = baseIncomeTax * 1.15;
+                        fineBadge = ` <span class="badge-fine">+१५%</span>`;
+                    } else {
+                        currentYearIncomeTax = baseIncomeTax * 1.10;
+                        fineBadge = ` <span class="badge-fine">+१०%</span>`;
+                    }
                 }
             }
 
